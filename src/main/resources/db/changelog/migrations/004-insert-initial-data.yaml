@@ -1,0 +1,128 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-insert-initial-data
+      author: vhg
+      changes:
+        - insert:
+            tableName: members
+            columns:
+              - column:
+                  name: external_id
+                  value: "ext-001"
+              - column:
+                  name: name
+                  value: "Carlos Silva"
+              - column:
+                  name: role
+                  value: "gerente"
+        - insert:
+            tableName: members
+            columns:
+              - column:
+                  name: external_id
+                  value: "ext-002"
+              - column:
+                  name: name
+                  value: "Ana Souza"
+              - column:
+                  name: role
+                  value: "funcionário"
+        - insert:
+            tableName: members
+            columns:
+              - column:
+                  name: external_id
+                  value: "ext-003"
+              - column:
+                  name: name
+                  value: "Pedro Lima"
+              - column:
+                  name: role
+                  value: "funcionário"
+        - insert:
+            tableName: members
+            columns:
+              - column:
+                  name: external_id
+                  value: "ext-004"
+              - column:
+                  name: name
+                  value: "Mariana Costa"
+              - column:
+                  name: role
+                  value: "funcionário"
+        - insert:
+            tableName: projects
+            columns:
+              - column:
+                  name: name
+                  value: "Sistema de Gestão Interna"
+              - column:
+                  name: start_date
+                  value: "2025-01-10"
+              - column:
+                  name: estimated_end_date
+                  value: "2025-04-10"
+              - column:
+                  name: total_budget
+                  value: 80000.00
+              - column:
+                  name: description
+                  value: "Projeto de modernização do sistema interno"
+              - column:
+                  name: status
+                  value: "EM_ANDAMENTO"
+              - column:
+                  name: manager_id
+                  value: 1
+        - insert:
+            tableName: projects
+            columns:
+              - column:
+                  name: name
+                  value: "Portal do Cliente"
+              - column:
+                  name: start_date
+                  value: "2025-03-01"
+              - column:
+                  name: estimated_end_date
+                  value: "2025-09-01"
+              - column:
+                  name: total_budget
+                  value: 350000.00
+              - column:
+                  name: description
+                  value: "Desenvolvimento do portal de autoatendimento"
+              - column:
+                  name: status
+                  value: "PLANEJADO"
+              - column:
+                  name: manager_id
+                  value: 1
+        - insert:
+            tableName: project_members
+            columns:
+              - column:
+                  name: project_id
+                  value: 1
+              - column:
+                  name: member_id
+                  value: 2
+        - insert:
+            tableName: project_members
+            columns:
+              - column:
+                  name: project_id
+                  value: 1
+              - column:
+                  name: member_id
+                  value: 3
+        - insert:
+            tableName: project_members
+            columns:
+              - column:
+                  name: project_id
+                  value: 2
+              - column:
+                  name: member_id
+                  value: 4

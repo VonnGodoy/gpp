@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gpp_postgres
+    environment:
+      POSTGRES_DB: gpp_db
+      POSTGRES_USER: gpp_user
+      POSTGRES_PASSWORD: gpp_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - gpp_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gpp_user -d gpp_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gpp_network
+
+  mock-api:
+    image: mockserver/mockserver:latest
+    container_name: gpp_mock_api
+    ports:
+      - "8081:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/mock-expectations.json
+    volumes:
+      - ./mock-api:/config
+    networks:
+      - gpp_network
+
+volumes:
+  gpp_postgres_data:
+
+networks:
+  gpp_network:
+    driver: bridge

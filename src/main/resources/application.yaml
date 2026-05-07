@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: gpp
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gpp_db
+    username: gpp_user
+    password: gpp_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+app:
+  mock-api:
+    base-url: http://localhost:8081

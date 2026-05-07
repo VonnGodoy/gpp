@@ -1,0 +1,107 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/members"
+    },
+    "httpResponse": {
+      "statusCode": 201,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "type": "JSON",
+        "json": {
+          "id": "ext-generated-001",
+          "name": "Novo Membro",
+          "role": "funcionário"
+        }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/members"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "type": "JSON",
+        "json": [
+          { "id": "ext-001", "name": "Carlos Silva", "role": "gerente" },
+          { "id": "ext-002", "name": "Ana Souza", "role": "funcionário" },
+          { "id": "ext-003", "name": "Pedro Lima", "role": "funcionário" },
+          { "id": "ext-004", "name": "Mariana Costa", "role": "funcionário" }
+        ]
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/members/ext-001"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "type": "JSON",
+        "json": { "id": "ext-001", "name": "Carlos Silva", "role": "gerente" }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/members/ext-002"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "type": "JSON",
+        "json": { "id": "ext-002", "name": "Ana Souza", "role": "funcionário" }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/members/ext-003"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "type": "JSON",
+        "json": { "id": "ext-003", "name": "Pedro Lima", "role": "funcionário" }
+      }
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "GET",
+      "path": "/api/members/ext-004"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": {
+        "type": "JSON",
+        "json": { "id": "ext-004", "name": "Mariana Costa", "role": "funcionário" }
+      }
+    }
+  }
+]
